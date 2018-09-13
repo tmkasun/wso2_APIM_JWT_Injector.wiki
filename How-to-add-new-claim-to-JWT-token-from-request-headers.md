@@ -37,7 +37,7 @@ So comes the handler method...
 
 ![Message Flow in the API Manager Gateway](https://docs.wso2.com/download/attachments/92519845/APIM%20Flow%20-%20Page%201%20%281%29.png?version=1&modificationDate=1513076659000&api=v2)
 
-Handlers (Documentation [The Handlers](https://docs.wso2.com/display/AM250/Message+Flow+in+the+API+Manager+Gateway#MessageFlowintheAPIManagerGateway-Thehandlers)) can intercept the request and response going through the API Gateway,By default , every API created in the API manager deploys with set of defaults handlers (APIAuthenticationHandler, CORSRequestHandler ect ...). Each handler is executed in the order they are appared in the API synapse file (Located in <APIM_HOME>/repository/deployment/server/synapse-configs/default/api folder), The above discussed JWT token header (`X-JWT-Assertion`) also added to the outgoing request by a gateway handler , more specifically by the **APIAuthenticationHandler**, So if you add a handler after below handler element
+Handlers (Documentation [The Handlers](https://docs.wso2.com/display/AM250/Message+Flow+in+the+API+Manager+Gateway#MessageFlowintheAPIManagerGateway-Thehandlers)) can intercept the request and response going through the API Gateway, By default, every API created in the API manager deploys with a set of defaults handlers (APIAuthenticationHandler, CORSRequestHandler etc ...). Each handler is executed in the order they are applied in the API synapse file (Located in <APIM_HOME>/repository/deployment/server/synapse-configs/default/api folder), The above discussed JWT token header (`X-JWT-Assertion`) also added to the outgoing request by a gateway handler , more specifically by the **APIAuthenticationHandler**, So if you add a handler after below handler element
 
 ```xml
 <handler class="org.wso2.carbon.apimgt.gateway.handlers.security.APIAuthenticationHandler">
@@ -49,8 +49,40 @@ you could get the (`X-JWT-Assertion`) HTTP header from the messageContext parame
 
 ## Adding dynamic claims to JWT based on incoming API request headers
 
-In the [AlterJWTHandler.java](https://github.com/tmkasun/wso2_APIM_JWT_Injector/blob/master/org.wso2.carbon.custom.jwt.handler/src/main/java/org/wso2/carbon/custom/jwt/handler/AlterJWTHandler.java) custom API gateway handler implimentation , we are take the JWT token issued by the key manager(As discussed above , you have to enable `EnableJWTGeneration` in api-manager.xml to get this JWT token into custom handler) and read it's claims and add the value coming from the API request header then finally re sign the JWT token using the gateway's private key.Then the `X-JWT-Assertion` header is override by the newly signed JWT from the gateway. and send to the API backend.
+In the [AlterJWTHandler.java](https://github.com/tmkasun/wso2_APIM_JWT_Injector/blob/master/org.wso2.carbon.custom.jwt.handler/src/main/java/org/wso2/carbon/custom/jwt/handler/AlterJWTHandler.java) custom API gateway handler implementation , we are take the JWT token issued by the key manager(As discussed above, you have to enable `EnableJWTGeneration` in api-manager.xml to get this JWT token into custom handler) and read it's claims and add the value coming from the API request header then finally re-sign the JWT token using the gateway's private key. Then the `X-JWT-Assertion` header is overridden by the newly signed JWT from the gateway. and send to the API backend.
 
-## How to try out the senario
+## How to try out the handler
 
+
+1. Build `org.wso2.carbon.custom.jwt.handler` maven project
+2. Put the jar file into <APIM_HOME>/repository/components/dropins/
+3. Start the WSO2 API Manager 2.5 and create an API , Put the production endpoint URL as `http://localhost:8008/api` assume that `microService` is running on the localhost in its default port(8008)
+4. Goto API Manager 2.5 Store, Subscribe the newly created API to the application and generate keys
+5. Add the following handler element to API synapse file in `<APIM_HOME>/repository/deployment/server/synapse-configs/default/api/`
+```xml
+<handler class="org.wso2.carbon.custom.jwt.handler.AlterJWTHandler"/>
+```
+6. Start the WSO2 API Manager 2.5 server
+7. Start the `microService` by running `./echo_microservice.py`
+   * note: You need to have Python 3.5+
+8. Try out the following `http` or `curl` command
+```bash
+http --verify=no "https://localhost:8243/sample/1.1.1/allep" "accept: application/json"  "Authorization: Bearer 7bf6fe85-b61f-30f2-85d7-de535785b96b" "x-myKey: gFqxSTuvRdIuhMr8pO57Vcz0OMAa"
+```
+
+```bash
+curl -vk "https://localhost:8243/sample/1.1.1/allep" -H "accept: application/json"  -H "Authorization: Bearer 7bf6fe85-b61f-30f2-85d7-de535785b96b" -H "x-myKey: gFqxSTuvRdIuhMr8pO57Vcz0OMAa"
+```
+
+9. `x-myKey` is the custom header given in the API request and this header and its value will be available in the JWT token receive to the Echo MicroService
+10. Look for the JWT payload dump in the terminal
+
+### Console log from Echo Micro Service
+![echo_out](https://user-images.githubusercontent.com/3313885/45425477-1c9b2480-b6b7-11e8-90b6-ec186989634e.png)
+
+### Response from Echo Micro Service
+![echo_response](https://user-images.githubusercontent.com/3313885/45425478-1c9b2480-b6b7-11e8-8131-5b6047e018e6.png)
+
+### WSO2 APIM Console log from AlterJWTHandler
+![mediator_out](https://user-images.githubusercontent.com/3313885/45425479-1c9b2480-b6b7-11e8-907d-5496c621280a.png)
 
