@@ -51,4 +51,6 @@ you could get the (`X-JWT-Assertion`) HTTP header from the messageContext parame
 
 In the [AlterJWTHandler.java](https://github.com/tmkasun/wso2_APIM_JWT_Injector/blob/master/org.wso2.carbon.custom.jwt.handler/src/main/java/org/wso2/carbon/custom/jwt/handler/AlterJWTHandler.java) custom API gateway handler implimentation , we are take the JWT token issued by the key manager(As discussed above , you have to enable `EnableJWTGeneration` in api-manager.xml to get this JWT token into custom handler) and read it's claims and add the value coming from the API request header then finally re sign the JWT token using the gateway's private key.Then the `X-JWT-Assertion` header is override by the newly signed JWT from the gateway. and send to the API backend.
 
+## How to try out the senario
+
 
