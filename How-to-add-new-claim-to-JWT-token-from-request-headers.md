@@ -65,7 +65,7 @@ you could get the (`X-JWT-Assertion`) HTTP header from the messageContext parame
 
 ![adding custom claims](https://user-images.githubusercontent.com/3313885/45540372-e16d3280-b829-11e8-84d0-a9335d3cf280.png)
 
-<img src="https://user-images.githubusercontent.com/3313885/45540372-e16d3280-b829-11e8-84d0-a9335d3cf280.png" width="1000" height="1000">
+<img src="https://user-images.githubusercontent.com/3313885/45540372-e16d3280-b829-11e8-84d0-a9335d3cf280.png" width="1385">
 
 For this sample we are going ... 
 
