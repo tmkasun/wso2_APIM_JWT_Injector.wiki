@@ -1,9 +1,9 @@
 ## Why would you need to send a JWT token to your endpoint
 1. For additional authorization 
-2. To send user details in a secured way 
+2. To send user details in a secure way 
 
 ## The default behavior of JWT generation in WSO2 API Manager
-In vanilla WSO2 API Manager 2.5 server, Users can enable the JWT token generation by set the `EnableJWTGeneration` configurations to `true` in `<APIM_HOME>/repository/conf/api-manager.xml` file (Documentation: [Passing Enduser Attributes to the Backend Using JWT](https://docs.wso2.com/display/AM250/Passing+Enduser+Attributes+to+the+Backend+Using+JWT)). When it is enabled, WSO2 API Manager gateway will send a JWT Token in the request heder with the name `X-JWT-Assertion` (the name given in the above configuration) which contains user claims associated with the user who is invoking the API (user is lookup by the access token). Following is a sample JWT Token which is sent via the request from the gateway to the actual API backend endpoint.
+In vanilla WSO2 API Manager 2.5 server, Users can enable the JWT token generation by setting the `EnableJWTGeneration` configurations to `true` in `<APIM_HOME>/repository/conf/api-manager.xml` file (Documentation: [Passing Enduser Attributes to the Backend Using JWT](https://docs.wso2.com/display/AM250/Passing+Enduser+Attributes+to+the+Backend+Using+JWT)). When it is enabled, WSO2 API Manager gateway will send a JWT Token in the request heder with the name `X-JWT-Assertion` (the name given in the above configuration) which contains user claims associated with the user who is invoking the API (user is lookup by the access token). Following is a sample JWT Token which is sent via the request from the gateway to the actual API backend endpoint.
 
 ```javascript
 {
@@ -63,7 +63,7 @@ you could get the (`X-JWT-Assertion`) HTTP header from the messageContext parame
 
 ## Sample 
 
-[![Sample Senario Request Flow](https://user-images.githubusercontent.com/3313885/45541146-d915f700-b82b-11e8-8fed-72aa9c61ec04.png)](https://user-images.githubusercontent.com/3313885/45541146-d915f700-b82b-11e8-8fed-72aa9c61ec04.png)
+[![Sample Senario Request Flow](https://user-images.githubusercontent.com/3313885/45542340-365f7780-b82f-11e8-8c2e-08a8842e3869.png)](https://user-images.githubusercontent.com/3313885/45542340-365f7780-b82f-11e8-8c2e-08a8842e3869.png)
 
 For this sample we are going ... 
 
