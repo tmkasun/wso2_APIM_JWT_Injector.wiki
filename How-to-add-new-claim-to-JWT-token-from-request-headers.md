@@ -1,9 +1,15 @@
-## Why would you need to send a JWT token to your endpoint
+## Why would you need to send a JWT token to your backend
+Let's take an example for this...
+
+This is Bob, He is a loyal customer of XBank, and XBank has a mobile app which can be used to send various requests to the bank, for example, Request a new credit card, request for a new checkbook, Request a printed bank statement by post etc..., All Bob has to do is, login to his mobile app, and goto Requests section and select the request type and send the request(Yes some request types need additional inputs but let's keep them away for the simplicity).
+So Bob's request triggers an API call which flows through WSO2 API Manager and to the XBanks backend servers.Now how do XBank services know who is making the request?
+That is where the JWT Tokens comes into play, When Bob making the Request, the API call initiated from his phone send the API request along with the Bob's OAuth Access token in the request's Authorization header, While this token is used dor authenticate the user, it can be used to map the user to whom it belongs to. This is done at the Key Manager component if you have enabled JWT Generation. This is what XBank has done in their WSO2 API Manager deployment. So when the API request is pass to XBank's banking service endpoint, they get the requested users information encapsulated in JWT token.
+
 1. For additional authorization 
 2. To send user details in a secure way 
 
 ## The default behavior of JWT generation in WSO2 API Manager
-In vanilla WSO2 API Manager 2.5 server, Users can enable the JWT token generation by setting the `EnableJWTGeneration` configurations to `true` in `<APIM_HOME>/repository/conf/api-manager.xml` file (Documentation: [Passing Enduser Attributes to the Backend Using JWT](https://docs.wso2.com/display/AM250/Passing+Enduser+Attributes+to+the+Backend+Using+JWT)). When it is enabled, WSO2 API Manager gateway will send a JWT Token in the request heder with the name `X-JWT-Assertion` (the name given in the above configuration) which contains user claims associated with the user who is invoking the API (user is lookup by the access token). Following is a sample JWT Token which is sent via the request from the gateway to the actual API backend endpoint.
+In vanilla WSO2 API Manager 2.5 server, Users can enable the JWT token generation by setting the `EnableJWTGeneration` configurations to `true` in `<APIM_HOME>/repository/conf/api-manager.xml` file (Documentation: [Passing Enduser Attributes to the Backend Using JWT](https://docs.wso2.com/display/AM250/Passing+Enduser+Attributes+to+the+Backend+Using+JWT)). When it is enabled, WSO2 API Manager gateway will send a JWT Token in the request header with the name `X-JWT-Assertion` (the name given in the above configuration) which contains user claims associated with the user who is invoking the API (user is lookup by the access token). Following is a sample JWT Token which is sent via the request from the gateway to the actual API backend endpoint.
 
 ```javascript
 {
