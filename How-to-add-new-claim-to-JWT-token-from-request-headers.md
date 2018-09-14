@@ -66,17 +66,19 @@ x. Run the sample echo microservice available in [this repository](https://githu
    * This service will simply return the incoming request parameters (Headers, Body) and dump the JWT claims if there is any in `X-JWT-Assertion` header
 3. Start the WSO2 API Manager 2.5 and create an API , Put the production endpoint URL as `http://localhost:8008/api` assume that `microService` is running in the localhost
 4. Goto API Manager 2.5 Store, Subscribe the newly created API to an application and generate keys
-5. Add the following handler element to API synapse file in > <APIM_HOME>/repository/deployment/server/synapse-configs/default/api/
-add the above line just after the 
+5. Add the following handler element to API synapse file in
+> <APIM_HOME>/repository/deployment/server/synapse-configs/default/api/
+```xml
+<handler class="org.wso2.carbon.custom.jwt.handler.AlterJWTHandler"/>
+```
+add the above line just after the
 ```xml
 <handler class="org.wso2.carbon.apimgt.gateway.handlers.security.APIAuthenticationHandler">
          <property name="RemoveOAuthHeadersFromOutMessage" value="true"/>
 </handler>
 ```
 line
-```xml
-<handler class="org.wso2.carbon.custom.jwt.handler.AlterJWTHandler"/>
-```
+
 6. Start the WSO2 API Manager 2.5 server
 8. Try out the following `http` or `curl` command
 ```bash
@@ -98,4 +100,7 @@ curl -vk "https://localhost:8243/sample/1.1.1/allep" -H "accept: application/jso
 
 ### WSO2 APIM Console log from AlterJWTHandler
 ![mediator_out](https://user-images.githubusercontent.com/3313885/45425479-1c9b2480-b6b7-11e8-907d-5496c621280a.png)
+
+## Things to be aware of
+
 
