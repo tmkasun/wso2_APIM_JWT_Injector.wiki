@@ -113,4 +113,6 @@ If you are having a distributed setup, where a separate key manager and gateway 
 As we have discussed earlier, This handler will re-sign the JWT token for every request passing through the gateway (For the APIs which have added this handler) and it causes a slight performance impact on the gateway. Roughly latency will be increased by 0.006s. You can monitor the time taken to execute the handler and for the signing part by enabling the debug logs.To enadle the debug logs append the `log4j.logger.org.wso2.carbon.custom.jwt.handler.AlterJWTHandler=DEBUG` line to `<APIM_HOME>/repository/conf/log4j.properties` file
 
 
+![timing](https://user-images.githubusercontent.com/3313885/45530564-eff72200-b808-11e8-9c9b-176cee578409.png)
+![new_dump](https://user-images.githubusercontent.com/3313885/45530566-f08fb880-b808-11e8-9041-42560e85ff35.png)
 
