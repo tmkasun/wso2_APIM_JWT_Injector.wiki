@@ -108,7 +108,7 @@ curl -vk "https://localhost:8243/sample/1.1.1/allep" -H "accept: application/jso
 Manipulating the JWT token issued by the key manager, in the gateway component is not a good practice since the original claims were retrieved by the key manager. But because we can't send any custom value to be included in the JWT, we add the customs value from the gateway. This invalidates the original signature signed by the key manager and we have to re-sign the JWT Payload + Header in the gateway node.
 If you are having a distributed setup, where a separate key manager and gateway nodes are running, If you engaged this handler for an API, thereafter you have to validate the JWT token using gateway's public key.
 
-### Performance disgrace
+### Performance degradation
 
 As we have discussed earlier, This handler will re-sign the JWT token for every request passing through the gateway (For the APIs which have added this handler) and it causes a slight performance impact on the gateway. Roughly latency will be increased by 0.006s. You can monitor the time taken to execute the handler and for the signing part by enabling the debug logs for the `org.wso2.carbon.custom.jwt.handler.AlterJWTHandler` class 
 
