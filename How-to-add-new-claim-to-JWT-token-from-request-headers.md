@@ -9,7 +9,7 @@ So Bob's request triggers an API call which flows through WSO2 API Manager to th
 
 ![jwt senario](https://user-images.githubusercontent.com/3313885/45545916-4aa87200-b839-11e8-9315-5757fc36265d.png)
 
-That is where the JWT Tokens comes into play, When Bob making the Request, the API call initiated from his phone send the API request along with the Bob's OAuth Access token in the request's Authorization header, While this token is used dor authenticate the user, it can be used to map the user to whom it belongs to. This is done at the Key Manager component if you have enabled JWT Generation. This is what XBank has done in their WSO2 API Manager deployment. So when the API request is pass to XBank's banking service endpoint, they get the requested users information encapsulated in JWT token.
+That is where the JWT Tokens comes into play, When Bob making the Request, the API call initiated from his phone send the API request along with the Bob's OAuth Access token in the request's Authorization header, While this token is used to authenticate the user, The user information associated with the access token (To whom it belongs to) can be collected at the Key Manager component. If you have enabled JWT Generation in the key manager component this user and application information will be sent via a JWT token to the backend. In the XBank case, They have enabled it in their WSO2 API Manager deployment. So when the API request is pass to XBank's banking service endpoints, they get the requested users information stored in a JWT token.
 
 1. For additional authorization 
 2. To send user details in a secure way 
