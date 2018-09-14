@@ -63,7 +63,7 @@ you could get the (`X-JWT-Assertion`) HTTP header from the messageContext parame
 
 ## Sample 
 
-[![Sample Senario Request Flow](https://user-images.githubusercontent.com/3313885/45540372-e16d3280-b829-11e8-84d0-a9335d3cf280.png)](https://user-images.githubusercontent.com/3313885/45540372-e16d3280-b829-11e8-84d0-a9335d3cf280.png)
+[![Sample Senario Request Flow](https://user-images.githubusercontent.com/3313885/45540997-745a9c80-b82b-11e8-8209-870ea89ad25c.png)](https://user-images.githubusercontent.com/3313885/45540997-745a9c80-b82b-11e8-8209-870ea89ad25c.png)
 
 For this sample we are going ... 
 
