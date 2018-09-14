@@ -53,18 +53,31 @@ In the [AlterJWTHandler.java](https://github.com/tmkasun/wso2_APIM_JWT_Injector/
 
 ## How to try out the handler
 
+Note: [This custom handler](https://github.com/tmkasun/wso2_APIM_JWT_Injector/tree/master/org.wso2.carbon.custom.jwt.handler) is built to work with WSO2 API Manager 2.5.0, 
 
-1. Build `org.wso2.carbon.custom.jwt.handler` maven project
-2. Put the jar file into <APIM_HOME>/repository/components/dropins/
-3. Start the WSO2 API Manager 2.5 and create an API , Put the production endpoint URL as `http://localhost:8008/api` assume that `microService` is running on the localhost in its default port(8008)
-4. Goto API Manager 2.5 Store, Subscribe the newly created API to the application and generate keys
-5. Add the following handler element to API synapse file in `<APIM_HOME>/repository/deployment/server/synapse-configs/default/api/`
+1. Build `org.wso2.carbon.custom.jwt.handler` maven project.
+2. [Download](https://wso2.com/api-management/install/) the WSO2 API Manager 2.5.0
+   * If you are new to the APIM product you may follow the [Installation Guide](https://docs.wso2.com/display/AM250/Installation+Guide)
+2. Put the jar file into extracted/installed `<APIM_HOME>/repository/components/dropins/`
+x. Run the sample echo microservice available in [this repository](https://github.com/tmkasun/wso2_APIM_JWT_Injector/tree/master/microService)
+   * Start the `microService` by running `./echo_microservice.py`
+   * note: You need to have Python 3.5+ to run the service
+   * Echo service will startup in port 8008
+   * This service will simply return the incoming request parameters (Headers, Body) and dump the JWT claims if there is any in `X-JWT-Assertion` header
+3. Start the WSO2 API Manager 2.5 and create an API , Put the production endpoint URL as `http://localhost:8008/api` assume that `microService` is running in the localhost
+4. Goto API Manager 2.5 Store, Subscribe the newly created API to an application and generate keys
+5. Add the following handler element to API synapse file in > <APIM_HOME>/repository/deployment/server/synapse-configs/default/api/
+add the above line just after the 
+```xml
+<handler class="org.wso2.carbon.apimgt.gateway.handlers.security.APIAuthenticationHandler">
+         <property name="RemoveOAuthHeadersFromOutMessage" value="true"/>
+</handler>
+```
+line
 ```xml
 <handler class="org.wso2.carbon.custom.jwt.handler.AlterJWTHandler"/>
 ```
 6. Start the WSO2 API Manager 2.5 server
-7. Start the `microService` by running `./echo_microservice.py`
-   * note: You need to have Python 3.5+
 8. Try out the following `http` or `curl` command
 ```bash
 http --verify=no "https://localhost:8243/sample/1.1.1/allep" "accept: application/json"  "Authorization: Bearer 7bf6fe85-b61f-30f2-85d7-de535785b96b" "x-myKey: gFqxSTuvRdIuhMr8pO57Vcz0OMAa"
