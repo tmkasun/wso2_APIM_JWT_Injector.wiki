@@ -1,7 +1,7 @@
 ## Why would you need to send a JWT token to your backend
 Let's take an example for this...
 
-This is Bob, He is a loyal customer of XBank, and XBank has a mobile app which can be used to send various requests to the bank, for example, Request a new credit card, request for a new checkbook, Request a printed bank statement by post etc..., All Bob has to do is, login to his mobile app, and goto Requests section and select the request type and send the request(Yes some request types need additional inputs but let's keep them away for the simplicity).
+Bob is a loyal customer of XBank. XBank has a mobile app which can be used to send various banking requests to the bank, for example, Request a new credit card, request for a new checkbook, Request a printed bank statement by post etc..., All Bob has to do is, login to his mobile app, and goto Requests section and select the request type and send the request(Yes some request types need additional inputs but let's keep them away for the simplicity).
 ![jwt senario_1](https://user-images.githubusercontent.com/3313885/45545321-935f2b80-b837-11e8-9ff8-a3476a86c676.png)
 
 So Bob's request triggers an API call which flows through WSO2 API Manager and to the XBanks backend servers.Now how do XBank services know who is making the request?
