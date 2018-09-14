@@ -12,9 +12,10 @@ So Bob's request triggers an API call which flows through WSO2 API Manager to th
 ![jwt senario](https://user-images.githubusercontent.com/3313885/45545916-4aa87200-b839-11e8-9315-5757fc36265d.png)
 
 That is where the JWT Tokens comes into play, When Bob making the Request, the API call initiated from his phone send the API request along with the Bob's OAuth Access token in the request's Authorization header, While this token is used to authenticate the user, The user information associated with the access token (To whom it belongs to) can be collected at the Key Manager component. If you have enabled JWT Generation in the key manager component this user and application information will be sent via a JWT token to the backend. In the XBank case, They have enabled it in their WSO2 API Manager deployment. So when the API request is pass to XBank's banking service endpoints, they get the requested users information stored in a JWT token.
+In summary, JWT token can be used for:
 
-1. For additional authorization 
-2. To send user details in a secure way 
+* Additional authorization 
+* To send user details in a secure way 
 
 ## The default behavior of JWT generation in WSO2 API Manager
 In vanilla WSO2 API Manager 2.5 server, Users can enable the JWT token generation by setting the `EnableJWTGeneration` configurations to `true` in `<APIM_HOME>/repository/conf/api-manager.xml` file (Documentation: [Passing Enduser Attributes to the Backend Using JWT](https://docs.wso2.com/display/AM250/Passing+Enduser+Attributes+to+the+Backend+Using+JWT)). When it is enabled, WSO2 API Manager gateway will send a JWT Token in the request header with the name `X-JWT-Assertion` (the name given in the above configuration) which contains user claims associated with the user who is invoking the API (user is lookup by the access token). Following is a sample JWT Token which is sent via the request from the gateway to the actual API backend endpoint.
